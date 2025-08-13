@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title th:text="${movie.title}"></title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container my-5">
+        <!-- Back button -->
+        <a href="/" class="btn btn-secondary mt-4">Back to Movies</a>
+
+        <h1 class="mb-4" th:text="${movie.title}"></h1>
+        <div class="row">
+            <div class="col-md-4">
+                <img th:src="@{'https://image.tmdb.org/t/p/w300' + ${movie.posterPath}}" alt="Poster"
+                    class="img-fluid rounded shadow" />
+            </div>
+            <div class="col-md-8">
+                <p th:text="${movie.overview}" class="lead"></p>
+                <p><strong>Release Date:</strong> <span th:text="${movie.releaseDate}"></span></p>
+                <p><strong>Rating:</strong> <span th:text="${movie.voteAverage}"></span></p>
+
+                <div>
+                    <form th:if="${isFavorite}" th:action="@{'/favorites/remove/' + ${movie.id}}" method="post">
+                        <button type="submit" class="btn btn-danger btn-lg mt-3">
+                            Remove from Favorites
+                        </button>
+                    </form>
+
+                    <form th:if="${!isFavorite}" th:action="@{'/favorites/add/' + ${movie.id}}" method="post">
+                        <button type="submit" class="btn btn-success btn-lg mt-3">
+                            Add to Favorites
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
